@@ -33,22 +33,19 @@
     <section>
       <h2>Summary</h2>
       <p>
-        Computer Engineering and Digital Technology student at Chulalongkorn University with two internships spanning
-        data engineering and airport operations analytics. Comfortable moving between data pipelines, web applications,
-        embedded systems, and self-hosted infrastructure, and used to working with a team to turn messy operational data
-        into something people can act on. Interested in software development, data analysis, and the business problems
-        behind them.
+        Computer Engineering and Digital Technology student at Chulalongkorn University working across software, DevOps
+        and AI automation: Docker and CI/CD deployment for a production web app, LLM-powered workflows with n8n and the
+        Gemini API, and internships in data engineering and airport operations analytics.
       </p>
     </section>
 
     <section>
       <h2>Technical Skills</h2>
       <dl class="skills">
-        <div><dt>Programming:</dt> <dd>Python, C++, JavaScript, SQL, Java (basic)</dd></div>
-        <div><dt>Data and Analysis:</dt> <dd>Data cleaning and validation, reconciliation, clustering and pattern analysis, operational reporting, Microsoft Excel</dd></div>
-        <div><dt>Infrastructure:</dt> <dd>Linux (Debian), Proxmox VE (LXC), Docker Compose, DNS (Pi-hole, split-horizon), reverse proxy and TLS (Nginx Proxy Manager, Let's Encrypt), Tailscale, Cloudflare, Uptime Kuma</dd></div>
-        <div><dt>Testing and QA:</dt> <dd>Manual test case design, black-box testing, regression re-testing, defect documentation, edge-case and boundary analysis</dd></div>
-        <div><dt>Tools and Platforms:</dt> <dd>Git, GitHub, SQL databases, Databricks</dd></div>
+        <div><dt>Programming and Web:</dt> <dd>Python, TypeScript, JavaScript, SQL, Bash, C++, Java (basic); Next.js, REST APIs</dd></div>
+        <div><dt>AI and Automation:</dt> <dd>Gemini API, prompt engineering, n8n, Claude Code, MCP, Agent Skills</dd></div>
+        <div><dt>DevOps and Infrastructure:</dt> <dd>Docker (Dockerfile, Compose), GitHub Actions (CI/CD), Nginx, Linux, Proxmox VE (LXC), DNS, TLS, Tailscale, Cloudflare, authentik (SSO), Uptime Kuma (monitoring and alerting)</dd></div>
+        <div><dt>Data and Tools:</dt> <dd>Data cleaning and validation, reconciliation, feasibility analysis, Git, GitHub, Databricks, Google Sheets, Excel</dd></div>
         <div><dt>Languages:</dt> <dd>Thai (native), English (intermediate)</dd></div>
       </dl>
     </section>
@@ -63,8 +60,8 @@
         </header>
         <ul>
           <li>Analysed airport check-in counter usage data to identify resource utilization and peak-hour bottlenecks, supporting decisions on how counters were allocated to airlines</li>
-          <li>Assisted the project manager on an AOT airport performance monitoring project, tracking deliverables and preparing progress reporting for stakeholders across teams</li>
-          <li>Analysed aircraft parking stand allocation data to surface scheduling conflicts and underused bays, highlighting where stand assignment could be tightened</li>
+          <li>Conducted a feasibility analysis of aircraft parking stand allocation, assessing stand-size compatibility and time-slot utilization; findings were handed to the core team and supported a new project proposal to airport management</li>
+          <li>Supported the project manager on the AOT airport performance monitoring project, tracking deliverables and translating backend logic and infrastructure details into plain language for non-technical, cross-functional stakeholders</li>
         </ul>
       </article>
 
@@ -74,9 +71,9 @@
           <p class="entry__dates">May 2025 – July 2025</p>
         </header>
         <ul>
-          <li>Built Python reconciliation scripts that automatically compared records between source databases and target cloud storage, cutting the time the team spent manually locating discrepancies during migration</li>
-          <li>Migrated production database tables to cloud storage, verifying row counts and field-level integrity after every transfer to confirm no data loss</li>
-          <li>Traced and documented root causes of mismatched records with the engineering team, producing a repeatable validation checklist reused on later batches</li>
+          <li>Built Python reconciliation scripts that automatically compared records between source databases and target cloud storage, replacing manual record-by-record checks; adopted by the team for later migration batches</li>
+          <li>Migrated production database tables to cloud storage, verifying row counts and field-level integrity after every transfer</li>
+          <li>Traced root causes of mismatched records with the engineers, documenting them in a checklist reused on later batches</li>
         </ul>
       </article>
     </section>
@@ -86,13 +83,25 @@
 
       <article class="entry">
         <header>
+          <h3>Huangjao<span> – Tuberculosis Screening Web Application, with OSD Co., Ltd.</span></h3>
+          <p class="entry__dates">Apr 2026 – Present</p>
+        </header>
+        <ul>
+          <li>Top 21 of 200 teams at the national ฮักแม่ Hackathon (MHESI); selected as an extra team beyond the 10 finalists to continue our tuberculosis-screening web app with OSD Co., Ltd.</li>
+          <li>Wrote the Dockerfile and a GitHub Actions CI/CD pipeline that builds and deploys the app to a VM provided by OSD, with Nginx and TLS serving it over HTTPS</li>
+          <li>Developed the questionnaire-based front-end in Next.js and integrated it with OSD's backend database services</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <header>
           <h3>Homelab<span> – Self-hosted Network and Infrastructure</span></h3>
           <p class="entry__dates">Oct 2026 – Present</p>
         </header>
         <ul>
-          <li>Built and operate a home lab on Proxmox VE (LXC) and a Raspberry Pi 5 running Docker Compose, hosting network-wide DNS, a reverse proxy, remote access and monitoring, with the IP plan, DNS rules and runbooks documented in one place</li>
-          <li>Set up Pi-hole v6 with split-horizon DNS and Nginx Proxy Manager with a Let's Encrypt wildcard certificate (DNS-01 via Cloudflare), giving every internal service HTTPS with no inbound ports open; remote access runs through a Tailscale subnet router</li>
-          <li>Monitored services with Uptime Kuma (DNS-level health checks, Discord webhook alerts), and hardened containers with pinned image versions and memory limits</li>
+          <li>Run a home lab on Proxmox VE (LXC) and a Raspberry Pi 5 with Docker Compose, hosting split-horizon DNS (Pi-hole), a reverse proxy, Tailscale remote access and Uptime Kuma monitoring with Discord alerts, all documented in runbooks</li>
+          <li>Gave every internal service HTTPS with a Let's Encrypt wildcard certificate and no inbound ports open; added <span style="white-space: nowrap">single sign-on</span> with authentik and hardened containers with pinned images and memory limits</li>
+          <li>Built an n8n workflow that uses an LLM to extract trades from brokerage confirmation emails into Google Sheets for tax calculation, replacing manual bookkeeping</li>
         </ul>
       </article>
 
@@ -102,7 +111,7 @@
           <p class="entry__dates">2025</p>
         </header>
         <ul>
-          <li>Developed a daily horoscope prediction web application using LLM APIs with customizable fortune-teller personas</li>
+          <li>Built a horoscope web app on the Gemini API, using prompt engineering to give each fortune-teller persona its own voice</li>
           <li>Handled prompt variation and unexpected model output to keep responses well-formed across all persona settings</li>
         </ul>
       </article>
@@ -112,10 +121,9 @@
       <h2>Education</h2>
       <article class="entry">
         <header>
-          <h3>Chulalongkorn University<span> – Bangkok, Thailand</span></h3>
+          <h3>Chulalongkorn University<span> – B.Eng. Computer Engineering and Digital Technology (CEDT)</span></h3>
           <p class="entry__dates">2024 – 2028 (expected)</p>
         </header>
-        <p>Bachelor of Engineering, Computer Engineering and Digital Technology (CEDT)</p>
       </article>
       <article class="entry">
         <header>
@@ -126,17 +134,23 @@
     </section>
 
     <section>
-      <h2>Extracurricular Activities</h2>
+      <h2>Courses and Activities</h2>
       <article class="entry">
         <header>
-          <h3>Invigilation Staff<span>, ICPC Thailand National Competition</span></h3>
-          <p class="entry__dates">2024</p>
+          <h3>SOI Asia Online Courses<span> – Understanding the Internet; Operating the Internet</span></h3>
+          <p class="entry__dates">Sep – Nov 2026</p>
         </header>
       </article>
       <article class="entry">
         <header>
-          <h3>Activity Staff and MC<span>, Vishnu Camp (23rd) – Orientation camp for incoming first-year students</span></h3>
+          <h3>Activity Staff and MC<span>, Vishnu Camp (23rd), CU orientation camp</span></h3>
           <p class="entry__dates">2025</p>
+        </header>
+      </article>
+      <article class="entry">
+        <header>
+          <h3>Invigilation Staff<span>, ICPC Thailand National Competition</span></h3>
+          <p class="entry__dates">2024</p>
         </header>
       </article>
     </section>
