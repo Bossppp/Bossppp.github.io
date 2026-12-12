@@ -44,8 +44,8 @@
       <dl class="skills">
         <div><dt>Programming and Web:</dt> <dd>Python, TypeScript, JavaScript, SQL, Bash, C++, Java (basic); Next.js, REST APIs</dd></div>
         <div><dt>AI and Automation:</dt> <dd>Gemini API, prompt engineering, n8n, Claude Code, MCP, Agent Skills</dd></div>
-        <div><dt>DevOps and Infrastructure:</dt> <dd>Docker (Dockerfile, Compose), GitHub Actions (CI/CD), Nginx, Linux, Proxmox VE (LXC), DNS, TLS, Tailscale, Cloudflare, authentik (SSO), Uptime Kuma (monitoring and alerting)</dd></div>
-        <div><dt>Data and Tools:</dt> <dd>Data cleaning and validation, reconciliation, feasibility analysis, Git, GitHub, Databricks, Google Sheets, Excel</dd></div>
+        <div><dt>DevOps and Infrastructure:</dt> <dd>Docker (Dockerfile, Compose), GitHub Actions (CI/CD), Nginx, Linux, Proxmox VE (LXC), DNS, TLS, Tailscale VPN, Cloudflare, authentik (SSO), Uptime Kuma (monitoring and alerting)</dd></div>
+        <div><dt>Data and Tools:</dt> <dd>Data cleaning and validation, reconciliation, ETL, feasibility analysis, SQL Server, Azure, Databricks, Git, GitHub, Google Sheets, Excel</dd></div>
         <div><dt>Languages:</dt> <dd>Thai (native), English (intermediate)</dd></div>
       </dl>
     </section>
@@ -71,8 +71,8 @@
           <p class="entry__dates">May 2025 – July 2025</p>
         </header>
         <ul>
-          <li>Built Python reconciliation scripts that automatically compared records between source databases and target cloud storage, replacing manual record-by-record checks; adopted by the team for later migration batches</li>
-          <li>Migrated production database tables to cloud storage, verifying row counts and field-level integrity after every transfer</li>
+          <li>Built Python reconciliation scripts that automatically compared records between the source SQL Server databases and Azure, replacing manual record-by-record checks; adopted by the team for later migration batches</li>
+          <li>Migrated production tables from SQL Server to Azure cloud storage with ETL pipelines in Databricks, verifying row counts and field-level integrity after every transfer</li>
           <li>Traced root causes of mismatched records with the engineers, documenting them in a checklist reused on later batches</li>
         </ul>
       </article>
@@ -99,7 +99,7 @@
           <p class="entry__dates">Oct 2026 – Present</p>
         </header>
         <ul>
-          <li>Run a home lab on Proxmox VE (LXC) and a Raspberry Pi 5 with Docker Compose, hosting split-horizon DNS (Pi-hole), a reverse proxy, Tailscale remote access and Uptime Kuma monitoring with Discord alerts, all documented in runbooks</li>
+          <li>Run a home lab on Proxmox VE (LXC) and a Raspberry Pi 5 with Docker Compose, hosting split-horizon DNS (Pi-hole), a reverse proxy, Tailscale VPN remote access and Uptime Kuma monitoring with Discord alerts, all documented in runbooks</li>
           <li>Gave every internal service HTTPS with a Let's Encrypt wildcard certificate and no inbound ports open; added <span style="white-space: nowrap">single sign-on</span> with authentik and hardened containers with pinned images and memory limits</li>
           <li>Built an n8n workflow that uses an LLM to extract trades from brokerage confirmation emails into Google Sheets for tax calculation, replacing manual bookkeeping</li>
         </ul>
