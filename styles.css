@@ -3,12 +3,12 @@
 
   Layout idea: a spec sheet. Each section names itself in a left rail and puts
   its content on the right, separated by hairlines. One loud thing per screen:
-  the portrait up top, and the request tracer further down.
+  the portrait up top.
 
   Cascade layers keep specificity flat. Later layers win, so a component never
   has to out-specify the base styles.
 */
-@layer reset, tokens, base, layout, components, lab;
+@layer reset, tokens, base, layout, components;
 
 /* ── Fonts (self-hosted, Latin subset, SIL Open Font License) ───────────── */
 
@@ -29,6 +29,14 @@
   font-weight: 100 700;
   font-display: swap;
   src: url("assets/fonts/anuphan-latin-wght-normal.woff2") format("woff2");
+}
+/* Thai glyphs, for names such as the ฮักแม่ Hackathon. Only fetched when used. */
+@font-face {
+  font-family: "Anuphan";
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("assets/fonts/anuphan-thai-wght-normal.woff2") format("woff2");
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
 }
 @font-face {
   font-family: "IBM Plex Mono";
@@ -66,9 +74,6 @@
     --pink: #de5c8e;        /* Chulalongkorn pink */
     --pink-deep: #b3215a;   /* the same hue, dark enough for text */
     --on-pink: #1e1721;
-    --ok: #157f52;
-    --blocked: #b54708;
-    --info: #3559a8;
 
     --font-display: "Bai Jamjuree", "Avenir Next", "Segoe UI", system-ui, sans-serif;
     --font-body: "Anuphan", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -105,9 +110,6 @@
       --line-strong: light-dark(#cdc3c9, #4b414f);
       --pink: light-dark(#de5c8e, #e56b9a);
       --pink-deep: light-dark(#b3215a, #f58fb5);
-      --ok: light-dark(#157f52, #5cdd8b);
-      --blocked: light-dark(#b54708, #ff9d6c);
-      --info: light-dark(#3559a8, #93b2ff);
     }
     :root[data-theme="light"] { color-scheme: light; }
     :root[data-theme="dark"] { color-scheme: dark; }
@@ -248,8 +250,16 @@
     max-width: 56ch;
     font-size: var(--text-lg);
     line-height: 1.5;
-    margin: 0 0 1.75rem;
+    margin: 0 0 1rem;
   }
+  .hero__story {
+    display: grid;
+    gap: 0.75rem;
+    max-width: var(--measure);
+    margin-bottom: 1.75rem;
+    color: var(--ink-soft);
+  }
+  .hero__story p { margin: 0; }
   .hero__portrait {
     margin: 0;
     aspect-ratio: 5 / 6; /* the photo's own ratio, so wide screens show all of it */
@@ -350,10 +360,7 @@
   .meta,
   .facts dt,
   .role__dates,
-  .ledger--dated dt,
-  .lab__form > label,
-  .lab__vantage legend,
-  .group__label {
+  .ledger--dated dt {
     font: 400 var(--text-xs) / 1.4 var(--font-mono);
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -505,7 +512,62 @@
     max-width: var(--measure);
   }
   .feature__intro p { margin: 0; }
-  .feature > .ledger { margin-top: 2rem; }
+  /* Three headline points per feature project, read before any detail */
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1.25rem 1.75rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .highlights li {
+    padding-top: 0.75rem;
+    border-top: 2px solid var(--pink);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .highlights b {
+    display: block;
+    margin-bottom: 0.3rem;
+    font: 600 var(--text-base) / 1.3 var(--font-display);
+    color: var(--ink);
+  }
+
+  /* The full write-up, folded away until asked for */
+  .more {
+    margin-top: 1.5rem;
+    border-block: 1px solid var(--line);
+  }
+  .more summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    padding-block: 0.9rem;
+    cursor: pointer;
+    list-style: none;
+    font: 600 1rem / 1.4 var(--font-display);
+  }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::before {
+    content: "+";
+    width: 1ch;
+    font: 500 1.1rem / 1 var(--font-mono);
+    color: var(--pink-deep);
+  }
+  .more[open] summary::before { content: "−"; }
+  .more summary span {
+    font: 400 var(--text-xs) / 1.4 var(--font-mono);
+    color: var(--ink-soft);
+  }
+  .more summary:hover { color: var(--pink-deep); }
+  .more > .ledger { padding: 0.5rem 0 1.25rem; }
+  .feature + .feature {
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
 
   .tags {
     display: flex;
@@ -541,8 +603,8 @@
     max-width: 58ch;
     margin: 0;
   }
-  .project__text .project__links {
-    margin-top: 0.9rem;
+  .project__text .project__links { margin-top: 0.9rem; }
+  .project__links {
     font-size: var(--text-sm);
     font-weight: 500;
   }
@@ -669,275 +731,7 @@
   }
 }
 
-/* ── Request tracer (markup in index.html, behaviour in js/lab/) ────────── */
-@layer lab {
-  .lab {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-    margin-top: 2rem;
-    padding: clamp(1rem, 3.2cqi, 1.75rem);
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
-    background: var(--surface);
-  }
-  .lab__head h4 {
-    margin: 0 0 0.35rem;
-    font-size: var(--text-lg);
-    font-weight: 600;
-  }
-  .lab__head p {
-    max-width: 62ch;
-    margin: 0;
-    font-size: var(--text-sm);
-    color: var(--ink-soft);
-  }
-
-  /* Where the device is: three radios drawn as one row of switches */
-  .lab__vantage {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    min-width: 0; /* fieldsets refuse to shrink below their content by default */
-    margin: 0 0 1.2rem;
-    padding: 0;
-    border: 0;
-  }
-  .lab__vantage legend {
-    margin-bottom: 0.4rem;
-    padding: 0;
-  }
-  .lab__vantage label { cursor: pointer; }
-  .lab__vantage input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .lab__vantage span {
-    display: block;
-    padding: 0.5rem 0.8rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    font: 600 0.88rem / 1.2 var(--font-display);
-    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
-  }
-  .lab__vantage label:hover span { border-color: var(--ink); }
-  .lab__vantage input:checked + span {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-  }
-  .lab__vantage input:focus-visible + span {
-    outline: 2px solid var(--pink-deep);
-    outline-offset: 3px;
-  }
-
-  .lab__field {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 0.4rem;
-  }
-  .lab__field input {
-    flex: 1;
-    min-width: 0;
-    padding: 0.65rem 0.8rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    background: var(--paper);
-    font: 500 1rem / 1.2 var(--font-mono);
-  }
-  .lab__field input[aria-invalid="true"] { border-color: var(--blocked); }
-  .lab__error {
-    margin: 0.5rem 0 0;
-    font-size: var(--text-sm);
-    color: var(--blocked);
-  }
-  .lab__presets {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem;
-    margin-top: 0.8rem;
-    font: 400 var(--text-xs) / 1.4 var(--font-mono);
-    color: var(--ink-soft);
-  }
-  .lab__presets button {
-    padding: 0.25rem 0.55rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 2px;
-    background: transparent;
-    font: inherit;
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .lab__presets button:hover { border-color: var(--ink); }
-  .lab__presets button[aria-pressed="true"] {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  /* Diagram. Five columns on wide screens, a fork below the Pi on narrow ones. */
-  .topology {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) 2rem minmax(0, 2fr) 2rem minmax(0, 0.9fr);
-    grid-template-areas:
-      "device wire-a pi       wire-b server"
-      ".      .      wire-c   .      ."
-      ".      .      upstream .      .";
-    align-items: center;
-  }
-  .topology > [data-node="device"] { grid-area: device; }
-  .topology > [data-node="upstream"] { grid-area: upstream; }
-  .group--pi { grid-area: pi; }
-  .group--server { grid-area: server; }
-  .wire--a { grid-area: wire-a; }
-  .wire--b { grid-area: wire-b; }
-  .wire--c { grid-area: wire-c; }
-
-  .node {
-    display: grid;
-    gap: 0.1rem;
-    padding: 0.55rem 0.7rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    background: var(--paper);
-    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
-  }
-  .node b { font: 600 0.95rem / 1.25 var(--font-display); }
-  .node small {
-    font: 400 0.7rem / 1.4 var(--font-mono);
-    color: var(--ink-soft);
-  }
-  .node[data-active] {
-    border-color: var(--pink);
-    background: var(--pink);
-    color: var(--on-pink);
-  }
-  .node[data-active] small { color: inherit; }
-
-  .group {
-    position: relative;
-    display: grid;
-    gap: 0.4rem;
-    padding: 1.7rem 0.55rem 0.55rem;
-    border: 1px dashed var(--line-strong);
-    border-radius: 4px;
-  }
-  .group--pi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* With no VPN the lab cannot be reached at all, so it fades back. */
-  .group { transition: opacity 0.2s; }
-  .topology[data-vantage="public"] .group { opacity: 0.4; }
-  .group__label {
-    position: absolute;
-    top: 0.5rem;
-    left: 0.7rem;
-    font-size: 0.66rem;
-  }
-
-  .wire {
-    width: 100%;
-    height: 2px;
-    background: var(--line-strong);
-    transition: background-color 0.2s;
-  }
-  .wire--c {
-    width: 2px;
-    height: 1.4rem;
-    justify-self: center;
-  }
-  .wire[data-active] { background: var(--ink); }
-
-  /* Result */
-  .trace { min-height: 17rem; } /* room for the longest trace, so the page does not jump */
-  .verdict {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.4rem 0.75rem;
-    margin: 0 0 1rem;
-    --tone: var(--ink-faint);
-  }
-  .verdict[data-tone="ok"] { --tone: var(--ok); }
-  .verdict[data-tone="blocked"] { --tone: var(--blocked); }
-  .verdict[data-tone="info"] { --tone: var(--info); }
-  .verdict__pill {
-    padding: 0.2rem 0.55rem;
-    border-radius: 2px;
-    background: var(--tone);
-    color: var(--paper);
-    font: 500 var(--text-xs) / 1.4 var(--font-mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .verdict__text { font-size: var(--text-sm); }
-
-  .hops {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: hop;
-    border-top: 1px solid var(--line);
-    font: 400 0.8rem / 1.5 var(--font-mono);
-  }
-  .hop {
-    counter-increment: hop;
-    display: grid;
-    grid-template-columns: 1.25rem 3.25rem minmax(0, 18rem) minmax(0, 1fr);
-    gap: 0.1rem 0.75rem;
-    align-items: baseline;
-    padding-block: 0.5rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .hop::before {
-    content: counter(hop);
-    color: var(--ink-faint);
-    font-variant-numeric: tabular-nums;
-  }
-  .hop__proto {
-    font-weight: 500;
-    color: var(--pink-deep);
-  }
-  .hop__detail {
-    color: var(--ink-soft);
-    overflow-wrap: anywhere;
-  }
-  .hop.is-entering { animation: hop-in 0.28s ease-out; }
-  .hop.is-pending .hop__detail::after {
-    content: "…";
-    animation: blink 1s steps(2, start) infinite;
-  }
-
-  @keyframes hop-in {
-    from { opacity: 0; transform: translateY(-4px); }
-  }
-  @keyframes blink {
-    to { visibility: hidden; }
-  }
-
-  @media (max-width: 44rem) {
-    .topology {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-areas:
-        "device   device"
-        "wire-a   wire-a"
-        "pi       pi"
-        "wire-b   wire-c"
-        "server   upstream";
-      column-gap: 0.6rem;
-      align-items: start;
-    }
-    .wire {
-      width: 2px;
-      height: 1.1rem;
-      justify-self: center;
-    }
-    .hop { grid-template-columns: 1.25rem 3.25rem minmax(0, 1fr); }
-    .hop__detail { grid-column: 2 / -1; }
-  }
-}
-
 @media print {
-  .topbar, .theme-toggle, .lab__form, .skip-link { display: none; }
+  .topbar, .theme-toggle, .skip-link { display: none; }
   .section > h2 { position: static; }
 }

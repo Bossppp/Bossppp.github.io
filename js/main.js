@@ -2,7 +2,6 @@
 // an enhancement layered on top of the HTML.
 
 import { initCopyButtons } from './copy.js';
-import { initTracer } from './lab/tracer.js';
 import { initLightbox } from './lightbox.js';
 import { initScrollSpy } from './nav.js';
 import { initThemeToggle } from './theme.js';
@@ -16,7 +15,6 @@ const features = {
   copy: () => initCopyButtons(),
   lightbox: () => initLightbox($('#lightbox')),
   timeline: () => $('#degree-strip') && initTimeline($('#degree-strip')),
-  tracer: () => $('#tracer') && initTracer($('#tracer')),
 };
 
 // Each feature starts on its own, so one failing never takes the others down.

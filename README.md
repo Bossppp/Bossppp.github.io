@@ -32,12 +32,6 @@ js/
   lightbox.js         image viewer in a native <dialog>
   copy.js             copy-to-clipboard buttons
   dom.js              element builder that only ever writes text
-  lab/
-    network.js        the homelab described as data
-    hostname.js       input validation
-    resolver.js       decides what happens to a request (pure)
-    doh.js            DNS-over-HTTPS client
-    tracer.js         turns a trace into DOM
 tests/                node:test suites for the pure modules
 cv/                   the CV as a web page, and the PDF printed from it
 scripts/render.mjs    prints the CV to PDF and renders the social image
@@ -48,36 +42,12 @@ A few decisions worth knowing about:
 - **HTML first.** Every section is ordinary markup. JavaScript only enhances
   it: the timeline is drawn from the `<time>` elements already on the page,
   and project thumbnails are plain links that the image viewer upgrades.
-- **Logic is kept away from the DOM.** `resolver.js`, `hostname.js`,
-  `timeline.js` and the response parser in `doh.js` are pure functions, which
-  is why they can be tested with nothing but Node.
+- **Logic is kept away from the DOM.** The date arithmetic in `timeline.js` is
+  made of pure functions, which is why it can be tested with nothing but Node.
 - **One colour declaration per token.** Themes use `light-dark()`, with a
   light-only fallback for browsers that lack it.
 - **A strict Content-Security-Policy.** Scripts, styles, fonts and images come
-  from this origin only. The single allowed outside connection is the DNS
-  lookup described below.
-
-## The request tracer
-
-The Homelab project includes a small model of my home network. You pick where
-the device is (home Wi-Fi, away on Tailscale, or away with no VPN), type a
-hostname, and see hop by hop what would answer it:
-
-| Name | At home or on the VPN | Away, no VPN |
-| --- | --- | --- |
-| A service under the internal domain | Pi-hole answers with the proxy, the proxy terminates TLS and passes it on | Does not exist (split-horizon DNS) |
-| Any other name under the internal domain | Reaches the proxy, which has no host for it | Does not exist |
-| A blocklisted name | Pi-hole answers `0.0.0.0` | Resolves normally, nothing filters it |
-| Anything else | Forwarded to a public resolver | Looked up directly |
-
-The domain and addresses in `js/lab/network.js` are examples. Names that get
-forwarded are resolved for real through Cloudflare's DNS-over-HTTPS JSON API,
-so the last hops show a live answer. If that request fails, the trace says so
-instead of inventing one.
-
-Each run owns an `AbortController`. Starting a new trace aborts the previous
-one, including its timers and its DNS request, so a slow answer can never
-overwrite a newer result.
+  from this origin only, and the page makes no outside connections.
 
 ## Editing content
 

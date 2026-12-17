@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Peerawit Seemamahawong · Computer Engineering Student</title>
-  <meta name="description" content="Peerawit (Boss) Seemamahawong is a Computer Engineering and Digital Technology student at Chulalongkorn University. Data engineering and airport operations internships, plus a self-hosted homelab on Proxmox and Raspberry Pi.">
+  <meta name="description" content="Peerawit (Boss) Seemamahawong is a Computer Engineering and Digital Technology student at Chulalongkorn University. Software, DevOps and AI automation projects, with internships in data engineering and airport operations analytics.">
 
-  <!-- Everything is served from this origin. The only outside call is the DNS lookup in the request tracer. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://cloudflare-dns.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <!-- Everything is served from this origin, and the page makes no outside calls. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 
   <link rel="canonical" href="https://bosspee.com/">
   <meta name="color-scheme" content="light dark">
@@ -17,7 +17,7 @@
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://bosspee.com/">
   <meta property="og:title" content="Peerawit Seemamahawong · Computer Engineering Student">
-  <meta property="og:description" content="Data engineering and airport operations internships, plus a self-hosted homelab on Proxmox and Raspberry Pi.">
+  <meta property="og:description" content="Software, DevOps and AI automation projects, with internships in data engineering and airport operations analytics.">
   <meta property="og:image" content="https://bosspee.com/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -79,10 +79,25 @@
         <h1 id="hero-name">Peerawit <span>Seemamahawong</span></h1>
         <p class="hero__lede">
           I'm Boss, a Computer Engineering and Digital Technology student at Chulalongkorn University.
-          I like the part of engineering where messy operational data turns into something a team can act on.
-          I've done that in two internships. At home I run a homelab: a Proxmox server, and a Raspberry Pi
-          that handles DNS, HTTPS and remote access for the whole network.
+          I work across software, DevOps and AI automation, and I like the part of engineering where
+          messy data or a rough prototype turns into something a team can actually use.
         </p>
+        <div class="hero__story">
+          <p>
+            Right now I'm building Huangjao with OSD Co., Ltd., a tuberculosis screening web app that began
+            at a national hackathon. I wrote its questionnaire in Next.js and the pipeline that deploys it.
+            Before that I interned twice: at Inteltion I checked data integrity during a SQL Server to Azure
+            migration, and at SKY ICT I analysed airport counter and aircraft stand data, where my feasibility
+            analysis supported a new project proposal to airport management.
+          </p>
+          <p>
+            A lot of my work happens between people. At SKY ICT I helped the project manager keep deliverables
+            on track and explained backend and infrastructure details in plain language to non-technical
+            stakeholders. I managed my team's data science term project, worked as MC and activity staff at
+            a university orientation camp, and I write things down: the checklist my Inteltion team reused on
+            later batches, and the runbooks for the homelab I run at home.
+          </p>
+        </div>
         <ul class="actions" aria-label="Links">
           <li><a class="button button--primary" href="cv/Peerawit-Seemamahawong-CV.pdf">CV <span class="button__hint">PDF</span></a></li>
           <li><a class="button" href="https://github.com/Bossppp" rel="me noopener">GitHub</a></li>
@@ -110,7 +125,7 @@
         </div>
         <div>
           <dt>Works in</dt>
-          <dd>Python, SQL, JavaScript, C++</dd>
+          <dd>Python, TypeScript, JavaScript, SQL</dd>
         </div>
       </dl>
     </section>
@@ -138,8 +153,8 @@
             <p class="role__org">SKY ICT Public Company Limited · Bangkok</p>
             <ul>
               <li>Analysed airport check-in counter usage data to identify resource utilization and peak-hour bottlenecks, supporting decisions on how counters were allocated to airlines.</li>
-              <li>Analysed aircraft parking stand allocation data to surface scheduling conflicts and underused bays, highlighting where stand assignment could be tightened.</li>
-              <li>Assisted the project manager on an AOT airport performance monitoring project, tracking deliverables and preparing progress reports for stakeholders across teams.</li>
+              <li>Conducted a feasibility analysis of aircraft parking stand allocation, assessing stand-size compatibility and time-slot utilization. The findings were handed to the core team and supported a new project proposal to airport management.</li>
+              <li>Supported the project manager on the AOT airport performance monitoring project, tracking deliverables and translating backend logic and infrastructure details into plain language for non-technical, cross-functional stakeholders.</li>
             </ul>
           </div>
         </article>
@@ -150,9 +165,9 @@
             <h3>Data Engineer Intern</h3>
             <p class="role__org">Inteltion Co., Ltd. · Bangkok</p>
             <ul>
-              <li>Built Python reconciliation scripts that automatically compared records between source databases and target cloud storage, cutting the time the team spent manually locating discrepancies during migration.</li>
-              <li>Migrated production database tables to cloud storage, verifying row counts and field-level integrity after every transfer to confirm no data loss.</li>
-              <li>Traced and documented root causes of mismatched records with the engineering team, producing a repeatable validation checklist reused on later batches.</li>
+              <li>Built Python reconciliation scripts that automatically compared records between the source SQL Server databases and Azure, replacing manual record-by-record checks. The team adopted them for later migration batches.</li>
+              <li>Migrated production tables from SQL Server to Azure cloud storage with ETL pipelines in Databricks, verifying row counts and field-level integrity after every transfer.</li>
+              <li>Traced root causes of mismatched records with the engineers, documenting them in a checklist reused on later batches.</li>
             </ul>
           </div>
         </article>
@@ -164,15 +179,48 @@
       <h2 id="projects-title">Projects</h2>
       <div class="section__body">
 
+        <article class="feature" id="huangjao">
+          <p class="meta">With OSD Co., Ltd. · Apr 2026 to present</p>
+          <h3>Huangjao</h3>
+          <div class="feature__intro">
+            <p>
+              A web app that screens for tuberculosis through a questionnaire. It began at the national
+              <span lang="th">ฮักแม่</span> Hackathon, and my team is now continuing it with OSD Co., Ltd.
+              I work on the front-end and on getting the app deployed.
+            </p>
+            <ul class="tags" aria-label="Built with">
+              <li>Next.js</li>
+              <li>Docker</li>
+              <li>GitHub Actions</li>
+              <li>Nginx</li>
+              <li>TLS</li>
+            </ul>
+            <p class="project__links"><a href="https://github.com/Bossppp/huangjao" rel="noopener">Code on GitHub</a></p>
+          </div>
+
+          <ul class="highlights">
+            <li>
+              <b>Top 21 of 200 teams</b>
+              At the national hackathon run by MHESI. We were picked as an extra team beyond the 10 finalists to keep building with OSD.
+            </li>
+            <li>
+              <b>Shipped with CI/CD</b>
+              I wrote the Dockerfile and a GitHub Actions pipeline that deploys to OSD's VM, with Nginx and TLS serving it over HTTPS.
+            </li>
+            <li>
+              <b>Questionnaire in Next.js</b>
+              I built the front-end that people fill in and connected it to OSD's backend database services.
+            </li>
+          </ul>
+        </article>
+
         <article class="feature" id="homelab">
           <p class="meta">Personal project · Oct 2026 to present</p>
           <h3>Homelab</h3>
           <div class="feature__intro">
             <p>
-              A self-hosted network that I built and keep running at home. A Proxmox VE host runs services
-              in LXC containers. Beside it, a Raspberry Pi 5 runs Docker Compose and carries the parts
-              everything else depends on: DNS for the whole network, a reverse proxy, remote access and
-              monitoring.
+              A self-hosted network I built and keep running at home: a Proxmox VE server for services,
+              and a Raspberry Pi 5 that handles DNS, HTTPS and remote access for everything else.
             </p>
             <ul class="tags" aria-label="Built with">
               <li>Proxmox VE</li>
@@ -186,106 +234,68 @@
               <li>Cloudflare</li>
               <li>Tailscale</li>
               <li>Uptime Kuma</li>
+              <li>authentik</li>
+              <li>n8n</li>
               <li>Discord webhooks</li>
             </ul>
           </div>
 
-          <dl class="ledger">
-            <div>
-              <dt>DNS</dt>
-              <dd>Pi-hole v6 filters DNS for every device. Split-horizon DNS makes the internal wildcard domain resolve only on the LAN or the VPN, so it stays hidden from the public internet.</dd>
-            </div>
-            <div>
-              <dt>HTTPS</dt>
-              <dd>Nginx Proxy Manager sits in front of every internal service with a Let's Encrypt wildcard certificate, issued by DNS-01 challenge through the Cloudflare API with a least-privilege token. Every service gets HTTPS and no inbound port is open.</dd>
-            </div>
-            <div>
-              <dt>Remote access</dt>
-              <dd>A Tailscale subnet router, with no port forwarding. The DNS is designed so remote access keeps working even if Pi-hole goes down.</dd>
-            </div>
-            <div>
-              <dt>Monitoring</dt>
-              <dd>Uptime Kuma with DNS-level health checks rather than HTTP only, with alerts sent to Discord through a webhook.</dd>
-            </div>
-            <div>
-              <dt>Hardening</dt>
-              <dd>Pinned image versions and memory limits on containers.</dd>
-            </div>
-            <div>
-              <dt>Troubleshooting</dt>
-              <dd>Worked through outbound SMTP and DNS connectivity problems with <code>dig</code>, <code>nc</code> and <code>openssl s_client</code>, and recovered broken Linux package states.</dd>
-            </div>
-            <div>
-              <dt>Documentation</dt>
-              <dd>One place for the IP plan (separate ranges for infrastructure and services, static assignments, a defined boot order), the DNS rules and the runbooks.</dd>
-            </div>
-          </dl>
+          <ul class="highlights">
+            <li>
+              <b>HTTPS everywhere, no open ports</b>
+              Every internal service sits behind Nginx Proxy Manager with a Let's Encrypt wildcard certificate.
+            </li>
+            <li>
+              <b>Reachable only by me</b>
+              Tailscale for remote access, and split-horizon DNS so internal names don't exist on the public internet.
+            </li>
+            <li>
+              <b>Tells me when it breaks</b>
+              Uptime Kuma runs DNS-level health checks and sends alerts to Discord.
+            </li>
+          </ul>
 
-          <section class="lab" id="tracer" aria-labelledby="tracer-title">
-            <header class="lab__head">
-              <h4 id="tracer-title">Trace a request</h4>
-              <p>
-                A small model of how the lab answers a request, running in your browser. The domain and
-                addresses are examples, since the real ones stay private. Public names are looked up for
-                real over DNS-over-HTTPS.
-              </p>
-            </header>
-
-            <form class="lab__form" id="tracer-form" novalidate>
-              <fieldset class="lab__vantage">
-                <legend>The device is</legend>
-                <label><input type="radio" name="vantage" id="vantage-home" value="home" checked> <span>On home Wi-Fi</span></label>
-                <label><input type="radio" name="vantage" id="vantage-tailscale" value="tailscale"> <span>Away, on Tailscale</span></label>
-                <label><input type="radio" name="vantage" id="vantage-public" value="public"> <span>Away, no VPN</span></label>
-              </fieldset>
-
-              <label for="tracer-host">Hostname</label>
-              <div class="lab__field">
-                <input id="tracer-host" name="host" type="text" inputmode="url" value="pve.lab.example.com"
-                       autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
-                       aria-describedby="tracer-error">
-                <button class="button button--primary" type="submit">Trace</button>
+          <details class="more">
+            <summary>How it's built <span>DNS, HTTPS, single sign-on, automation, hardening and more</span></summary>
+            <dl class="ledger">
+              <div>
+                <dt>DNS</dt>
+                <dd>Pi-hole v6 filters DNS for every device. Split-horizon DNS makes the internal wildcard domain resolve only on the LAN or the VPN, so it stays hidden from the public internet.</dd>
               </div>
-              <p class="lab__error" id="tracer-error" role="alert" hidden></p>
-              <div class="lab__presets" role="group" aria-label="Examples">
-                <span>Try</span>
-                <button type="button" data-host="pve.lab.example.com">pve.lab.example.com</button>
-                <button type="button" data-host="kuma.lab.example.com">kuma.lab.example.com</button>
-                <button type="button" data-host="typo.lab.example.com">typo.lab.example.com</button>
-                <button type="button" data-host="ad.doubleclick.net">ad.doubleclick.net</button>
-                <button type="button" data-host="github.com">github.com</button>
+              <div>
+                <dt>HTTPS</dt>
+                <dd>Nginx Proxy Manager sits in front of every internal service with a Let's Encrypt wildcard certificate, issued by DNS-01 challenge through the Cloudflare API with a least-privilege token. Every service gets HTTPS and no inbound port is open.</dd>
               </div>
-            </form>
-
-            <div class="topology" role="img" aria-label="Network diagram. Your device talks to a Raspberry Pi 5 that runs Tailscale, Pi-hole, Nginx Proxy Manager and Uptime Kuma with Docker Compose. The Pi sits in front of a home server running Proxmox VE with LXC containers. Pi-hole forwards public names to a public resolver.">
-              <div class="node" data-node="device">
-                <b>Your device</b><small>phone or laptop</small>
+              <div>
+                <dt>Remote access</dt>
+                <dd>A Tailscale subnet router, with no port forwarding. The DNS is designed so remote access keeps working even if Pi-hole goes down.</dd>
               </div>
-              <span class="wire wire--a"></span>
-              <div class="group group--pi">
-                <span class="group__label">Raspberry Pi 5 · Docker Compose</span>
-                <div class="node" data-node="pihole"><b>Pi-hole</b><small>DNS :53</small></div>
-                <div class="node" data-node="npm"><b>Nginx Proxy Manager</b><small>HTTPS :443</small></div>
-                <div class="node" data-node="tailscale"><b>Tailscale</b><small>subnet router</small></div>
-                <div class="node" data-node="kuma"><b>Uptime Kuma</b><small>checks + Discord alerts</small></div>
+              <div>
+                <dt>Single sign-on</dt>
+                <dd>One login across the internal services with authentik.</dd>
               </div>
-              <span class="wire wire--b"></span>
-              <div class="group group--server">
-                <span class="group__label">Home server</span>
-                <div class="node" data-node="pve"><b>Proxmox VE</b><small>LXC containers</small></div>
+              <div>
+                <dt>Monitoring</dt>
+                <dd>Uptime Kuma with DNS-level health checks rather than HTTP only, with alerts sent to Discord through a webhook.</dd>
               </div>
-              <span class="wire wire--c"></span>
-              <div class="node node--outside" data-node="upstream">
-                <b>Public resolver</b><small>the internet</small>
+              <div>
+                <dt>Hardening</dt>
+                <dd>Pinned image versions and memory limits on containers.</dd>
               </div>
-            </div>
-
-            <div class="trace" id="tracer-output">
-              <noscript>
-                <p>The tracer needs JavaScript. In short: on the LAN or the VPN, names under the internal domain resolve to the reverse proxy and reach their service over HTTPS. From outside they do not exist. Blocklisted names get 0.0.0.0, and everything else is forwarded to a public resolver.</p>
-              </noscript>
-            </div>
-          </section>
+              <div>
+                <dt>Automation</dt>
+                <dd>A self-hosted n8n workflow uses an LLM to extract trades from brokerage confirmation emails into Google Sheets for tax calculation, replacing manual bookkeeping.</dd>
+              </div>
+              <div>
+                <dt>Troubleshooting</dt>
+                <dd>Worked through outbound SMTP and DNS connectivity problems with <code>dig</code>, <code>nc</code> and <code>openssl s_client</code>, and recovered broken Linux package states.</dd>
+              </div>
+              <div>
+                <dt>Documentation</dt>
+                <dd>One place for the IP plan (separate ranges for infrastructure and services, static assignments, a defined boot order), the DNS rules and the runbooks.</dd>
+              </div>
+            </dl>
+          </details>
         </article>
 
         <article class="project">
@@ -293,8 +303,8 @@
             <p class="meta">Personal project · 2025</p>
             <h3>Salmon Fortune</h3>
             <p>
-              A daily horoscope web app built on LLM APIs. You ask about your day, pick a fortune-teller
-              persona, and get a reading in that persona's voice. Most of the work went into prompt variation
+              A daily horoscope web app built on the Gemini API. You ask about your day, pick a fortune-teller
+              persona, and get a reading in that persona's voice. Most of the work went into prompt engineering
               and into keeping responses well-formed when the model returned something unexpected.
             </p>
             <p class="project__links"><a href="https://github.com/Bossppp/Salmon-Fortune" rel="noopener">Code on GitHub</a></p>
@@ -388,24 +398,24 @@
       <div class="section__body">
         <dl class="ledger">
           <div>
-            <dt>Programming</dt>
-            <dd>Python, C++, JavaScript, SQL, HTML and CSS, Java (basic)</dd>
+            <dt>Programming and web</dt>
+            <dd>Python, TypeScript, JavaScript, SQL, Bash, C++, Java (basic), Next.js, REST APIs</dd>
           </div>
           <div>
-            <dt>Data and analysis</dt>
-            <dd>Data cleaning and validation, reconciliation, clustering and pattern analysis, operational reporting, Microsoft Excel</dd>
+            <dt>AI and automation</dt>
+            <dd>Gemini API, prompt engineering, n8n, Claude Code, MCP, Agent Skills</dd>
           </div>
           <div>
-            <dt>Infrastructure</dt>
-            <dd>Linux (Debian), Proxmox VE and LXC, Docker Compose, DNS and split-horizon, reverse proxying, TLS and ACME, Tailscale and WireGuard, Cloudflare, Uptime Kuma, IP planning, technical documentation</dd>
+            <dt>DevOps and infrastructure</dt>
+            <dd>Docker, Docker Compose, GitHub Actions, Nginx, Linux, Proxmox VE, LXC, DNS, TLS, Tailscale VPN, Cloudflare, authentik, Uptime Kuma</dd>
+          </div>
+          <div>
+            <dt>Data and tools</dt>
+            <dd>Data cleaning and validation, reconciliation, ETL, feasibility analysis, clustering and pattern analysis, operational reporting, SQL Server, Azure, Databricks, Git, GitHub, Google Sheets, Excel</dd>
           </div>
           <div>
             <dt>Testing and QA</dt>
             <dd>Manual test case design, black-box testing, regression re-testing, defect documentation, edge-case and boundary analysis, end-to-end tests with Playwright</dd>
-          </div>
-          <div>
-            <dt>Tools and platforms</dt>
-            <dd>Git, GitHub, SQL databases, Databricks</dd>
           </div>
           <div>
             <dt>Languages</dt>
@@ -430,8 +440,12 @@
           </div>
         </dl>
 
-        <h3 class="subhead">Activities</h3>
+        <h3 class="subhead">Courses and activities</h3>
         <dl class="ledger ledger--dated">
+          <div>
+            <dt>Sep to Nov 2026</dt>
+            <dd><strong>SOI Asia online courses</strong><br>Understanding the Internet, Operating the Internet</dd>
+          </div>
           <div>
             <dt>2025</dt>
             <dd><strong>Activity staff and MC</strong>, Vishnu Camp (23rd)<br>Orientation camp for incoming first-year students</dd>
@@ -466,9 +480,7 @@
   <footer class="footer wrap">
     <p>© 2026 Peerawit Seemamahawong</p>
     <p>
-      Plain HTML, CSS and JavaScript. No framework, no build step, no trackers.
-      <a href="https://github.com/Bossppp/Bossppp.github.io" rel="noopener">Read the source</a>.
-      The pink is Chulalongkorn's.
+      <a href="https://github.com/Bossppp/Bossppp.github.io" rel="noopener">Read the source code</a>.
     </p>
   </footer>
 
